@@ -19,3 +19,6 @@ Since MapReduce store intermediate results in the file system, it is very slow f
 
 Impala has its own execution engine that stores **the intermediate results in In-memory**. Therefore, when compared to other tools which use MapReduce its query execution is very fast.
 
+# Resources
+* [Impala Tutorial for Beginners | Impala Hadoop Tutorial](https://data-flair.training/blogs/impala-tutorial/)
+
