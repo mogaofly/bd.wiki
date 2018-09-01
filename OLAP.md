@@ -29,6 +29,11 @@ Presto is a distributed query engine that runs on a cluster of machines. A full 
 
 ![presto](https://github.com/mogaofly/bd/blob/master/src/bd/presto-overview.png)
 
+### Capabilities of Presto
+* Allow querying over data where it is residing like Hive, Cassandra, relational databases, or even proprietary data stores.
+* Allowing a single Presto query to combine data from multiple sources.
+* Faster response time, breaking the myth that “having fast analytics using an expensive commercial solution or using a slow free solution that requires excessive hardware.”
+
 
 # Resources
 * [Impala Tutorial for Beginners | Impala Hadoop Tutorial](https://data-flair.training/blogs/impala-tutorial/)
