@@ -27,6 +27,7 @@ The motive behind the inception of Presto was to enable _interactive analytics_ 
 ### How Presto works?
 Presto is a distributed query engine that runs on a cluster of machines. A full setup includes a coordinator and multiple workers. Queries are submitted from a client such as the Presto CLI to the coordinator. The coordinator parses, analyses and plans the query execution, then distributes the processing to the workers.
 
+![presto](https://github.com/mogaofly/bd/blob/master/src/bd/presto-overview.png)
 
 
 # Resources
