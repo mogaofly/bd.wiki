@@ -1,7 +1,7 @@
 
 
 # OLAP
-## What's OLAP?
+### What's OLAP?
 OLAP (Online Analytical Processing) allows business users to slice and dice data at will. Normally data in an organization is distributed in multiple data sources and are incompatible with each other.
 ## Why OLAP?
 There are two sides of data: data to be used by application systems (transactional, operational) and data to be used by humans for decision making. Decision makers, analysts or just any other curious people would like to answer their questions quickly. The data in database systems are not stored in a way that the questions can be answered easily. OLAP is the technical and semantic bridge between the two ways of using the data.
