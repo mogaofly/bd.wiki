@@ -29,7 +29,11 @@ There is a single namenode which stores metadata and there are multiple datanode
 ![](https://github.com/mogaofly/bd/blob/master/src/bd/Hadoop-HDFS-architecture-tutorial.png)
 
 # Hadoop HDFS Operations
-In Hadoop, we need to interact with the file system either by programming or by [command line interface (CLI)](http://data-flair.training/blogs/interact-hadoop-hdfs-commands-perform-operations/).
+In Hadoop, we need to interact with the file system either by programming or by [command line interface (CLI)](http://data-flair.training/blogs/interact-hadoop-hdfs-commands-perform-operations/). Hadoop Distributed File System is having lot many similarities with Linux file system. So we can do almost all the operation we can do with a local file system like create a directory, copy the file, change permissions etc.
+
+### HDFS Read Operation
+Whenever a client wants to read any file from HDFS, the client needs to interact with namenode. Namenode specifies the address or the location of the slaves where data is stored. The client will interact with the specified data nodes and read the data from there. For security/authentication purpose, namenode provides token to the client which it shows to the data node for reading the file.
+![](https://github.com/mogaofly/bd/blob/master/src/bd/Data-Read-Mechanism-in-HDFS.gif)
 
 # Reference
 * [Hadoop HDFS Overview](https://data-flair.training/blogs/hadoop-hdfs-tutorial/)
