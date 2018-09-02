@@ -13,3 +13,6 @@ There are 2 daemons which run for HDFS for data storage:
 
 * **Namenode**: This is the daemon that runs on all the masters. Name node stores metadata like filename, the number of blocks, number of replicas, a location of blocks, block IDs etc. This metadata is available in memory in the master for faster retrieval of data. In the local disk, a copy of metadata is available for persistence. So name node memory should be high as per the requirement.
 * **Datanode**: This is the daemon that runs on the slave. These are actual worker nodes that store the data.
+
+# Reference
+* [A Complete Hadoop HDFS Overview](https://data-flair.training/blogs/hadoop-hdfs-tutorial/)
