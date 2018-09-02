@@ -46,3 +46,6 @@ In between Map and Reduce, there is small phase called **Shuffle** and **Sort** 
 MapReduce Job or a A “full program” is an execution of a Mapper and Reducer across a data set. It is an execution of 2 processing layers i.e mapper and reducer. A MapReduce job is a work that the client wants to be performed. **It consists of the input data, the MapReduce Program, and configuration info**.
 ### What is Task in Map Reduce?
 A task in MapReduce is an execution of a Mapper or a Reducer on a slice of data. It is also called Task-In-Progress (TIP). It means processing of data is in progress either on mapper or reducer.
+
+# Reference
+* [A Complete Guide to MapReduce](https://data-flair.training/blogs/hadoop-mapreduce-tutorial/)
