@@ -6,7 +6,8 @@ Hadoop works in master-slave fashion, HDFS also has 2 types of nodes that work i
 ### HDFS Master (Namenode)
 Namenode regulates file access to the clients. It maintains and manages the slave nodes and assign tasks to them. Namenode executes file system namespace operations like opening, closing, and renaming files and directories. It should be deployed on **reliable hardware**.
 ### HDFS Slave (Datanode)
-These slave nodes are the actual worker nodes which do the tasks and serve read and write requests from the file system’s clients. They also perform block creation, deletion, and replication upon instruction from the NameNode. **Once a block is written on a datanode, it replicates it to other datanode and process continues until the number of replicas mentioned is created (defalt HDFS replication factor is 3)**. Datanodes can be deployed on commodity Hardware and we need not deploy them on very reliable hardware.
+These slave nodes are the actual worker nodes which do the tasks and serve read and write requests from the file system’s clients. They also perform block creation, deletion, and replication upon instruction from the NameNode. Datanodes can be deployed on commodity Hardware and we need not deploy them on very reliable hardware.
+> Once a block is written on a datanode, it replicates it to other datanode and process continues until the number of replicas mentioned is created (defalt HDFS replication factor is 3)
 
 # Hadoop HDFS Daemons
 There are 2 daemons which run for HDFS for data storage:
