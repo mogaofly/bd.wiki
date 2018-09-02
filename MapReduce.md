@@ -27,6 +27,13 @@ The **map** takes `key/value` pair as input. Whether data is in structured or un
 * It can be a different type from input pair.
 * An output of Reduce is stored in HDFS.
 
+# How Map and Reduce work Together?
+![](https://github.com/mogaofly/bd/blob/master/src/bd/how-map-reduce-work-together-tutorial.jpg)
+
+Input data given to **mapper** is processed through user defined function written at mapper. All the required complex business logic is implemented at the mapper level so that heavy processing is done by the mapper in parallel as the number of mappers is much more than the number of **reducers**. Mapper generates an output which is intermediate data and this output goes as input to reducer.
+
+This intermediate result is then processed by user defined function written at reducer and final output is generated. Usually, in reducer very light processing is done. This final output is stored in **HDFS** and replication is done as usual.
+
 
 # Apache MapReduce Terminologies
 Map-Reduce is the data processing component of Hadoop. Map-Reduce programs transform lists of input data elements into lists of output data elements. A Map-Reduce program will do this twice, using two different list processing idioms-
