@@ -35,5 +35,11 @@ In Hadoop, we need to interact with the file system either by programming or by 
 Whenever a client wants to read any file from HDFS, the client needs to interact with namenode. Namenode specifies the address or the location of the slaves where data is stored. The client will interact with the specified data nodes and read the data from there. For security/authentication purpose, namenode provides token to the client which it shows to the data node for reading the file.
 ![](https://github.com/mogaofly/bd/blob/master/src/bd/Data-Read-Mechanism-in-HDFS.gif)
 
+### HDFS Write Operation
+As seen while reading a file, the client needs to interact with Namenode. Similarly for writing a file also client needs to interact with namenode. Hence, Namenode provides the address of the slaves on which data has to be written by the client.
+
+Once the client finishes writing the block, the slave starts replicating the block into another slave which then copies the block to the third slave. This is the case when default replication factor of 3 is used. After required replication is created, it sends a final acknowledgment to the client. Hence, the authentication process is similar as seen in the read section.
+![](https://github.com/mogaofly/bd/blob/master/src/bd/Data-Write-Mechanism-in-HDFS.gif)
+
 # Reference
 * [Hadoop HDFS Overview](https://data-flair.training/blogs/hadoop-hdfs-tutorial/)
