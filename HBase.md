@@ -4,6 +4,7 @@ HBase is an open source, multidimensional, distributed, scalable and a NoSQL dat
 > A jet engine generates various types of data from different sensors like pressure sensor, temperature sensor, speed sensor, etc. which indicates the health of the engine. This is very useful to understand the problems and status of the flight. Continuous Engine Operations generates 500 GB data per flight and there are 300 thousand flights per day approximately. So, Engine Analytics applied to such data in near real time can be used to proactively diagnose problems and reduce unplanned downtime. This requires a distributed environment to store large amount of data with fast random reads and writes for real time processing.
 
 # HBase Architecture
+
 ### HBase Data Model
 In a column-oriented databases, all the column values are stored together like first column values will be stored together, then the second column values will be stored together and data in other columns are stored in a similar manner.
 * When the amount of data is very huge, like in terms of petabytes or exabytes, we use column-oriented approach, because the data of a single column is stored together and can be accessed faster.
@@ -16,7 +17,29 @@ HBase tables has following components, shown in the image below:
 * **Cell**: Data is stored in cells. The data is dumped into cells which are specifically identified by rowkey and column qualifiers.
 * **Timestamp**: Timestamp is a combination of date and time. Whenever data is stored, it is stored with its timestamp. This makes easy to search for a particular version of data.
 
+### Components of HBase Architecture
+![](https://github.com/mogaofly/bd/blob/master/src/bd/ZooKeeper-HBase-Architecture-Edureka.png)
+#### Region
+* A region contains all the rows between the start key and the end key assigned to that region. HBase tables can be divided into a number of regions in such a way that all the columns of a column family is stored in one region. Each region contains the rows in a sorted order.
+* A table can be divided into a number of regions. A Region is a sorted range of rows storing data between a start key and an end key.
+* A Region has a default size of 256MB which can be configured according to the need.
+* A Group of regions is served to the clients by a Region Server.
+* A Region Server can serve approximately 1000 regions to the client.
+#### HMaster
+As in the below image, you can see the HMaster handles a collection of Region Server which resides on DataNode.
+* HBase HMaster performs DDL operations (create and delete tables) and assigns regions to the Region servers as you can see in the above image.
+* It coordinates and manages the Region Server (similar as NameNode manages DataNode in HDFS).
+* It assigns regions to the Region Servers on startup and re-assigns regions to Region Servers during recovery and load balancing.
+* It monitors all the Region Server’s instances in the cluster (with the help of Zookeeper) and performs recovery activities whenever any Region Server is down.
+* It provides an interface for creating, deleting and updating tables.
 
+#### ZooKeeper – The Coordinator
+* Zookeeper acts like a coordinator inside HBase distributed environment. It helps in maintaining server state inside the cluster by communicating through sessions.
+* Every Region Server along with HMaster Server sends continuous heartbeat at regular interval to Zookeeper and it checks which server is alive and available as mentioned in above image. It also provides server failure notifications so that, recovery measures can be executed.
+* Referring from the above image you can see, there is an inactive server, which acts as a backup for active server. If the active server fails, it comes for the rescue.
+* The active HMaster sends heartbeats to the Zookeeper while the inactive HMaster listens for the notification send by active HMaster. If the active HMaster fails to send a heartbeat the session is deleted and the inactive HMaster becomes active.
+* While if a Region Server fails to send a heartbeat, the session is expired and all listeners are notified about it. Then HMaster performs suitable recovery actions which we will discuss later in this blog.
+* Zookeeper also maintains the .META Server’s path, which helps any client in searching for any region. The Client first has to check with .META Server in which Region Server a region belongs, and it gets the path of that Region Server. 
 
 # HBase VS HDFS
 HDFS is a Java based distributed file system that allows you to store large data across multiple nodes in a Hadoop cluster. So, HDFS is an underlying storage system for storing the data in the distributed environment. HDFS is a file system, whereas HBase is a database (similar as NTFS and MySQL).
