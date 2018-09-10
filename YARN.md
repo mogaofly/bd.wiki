@@ -32,10 +32,6 @@ The ResourceManager (master) is responsible for handling the resources in a clus
 
 > ResourceManager HA is realized through an Active/Standby architecture – at any point in time, one in the masters is Active, and other Resource Managers are in Standby mode, they are waiting to take over when anything happens to the Active. The trigger to transition-to-active comes from either the admin (through CLI) or through the integrated failover-controller when automatic failover is enabled.
 
-# ZOOKEEPER
-
-https://data-flair.training/blogs/zookeeper-tutorial/
-
 
 # Reference
 * https://www.edureka.co/blog/hadoop-yarn-tutorial/
