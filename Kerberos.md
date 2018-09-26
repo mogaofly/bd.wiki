@@ -7,3 +7,4 @@ The default Hadoop Cluster authentication is not secure enough and as it is desi
 # Reference
 * https://examples.javacodegeeks.com/enterprise-java/apache-hadoop/hadoop-kerberos-authentication-tutorial/
 * https://www.youtube.com/watch?v=T8a2QgmWyVU
+* https://steveloughran.gitbooks.io/kerberos_and_hadoop/sections/what_is_kerberos.html
